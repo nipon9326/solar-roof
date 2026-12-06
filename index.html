@@ -307,4 +307,6 @@ calc();
 const f=document.getElementById('f'),m=document.getElementById('map');
 f&&f.addEventListener('submit',()=>ev('calc-location'));
 m&&m.addEventListener('click',()=>ev('calc-map'));}
+{const c=document.querySelector('.contact');if(c){const s=document.createElement('span');c.appendChild(s);
+fetch('https://solar-roof-th.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count)s.textContent=' · ผู้เข้าชมแล้ว '+String(j.count)+' ครั้ง'}).catch(()=>{})}}
 </script>
