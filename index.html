@@ -137,7 +137,6 @@ footer{font-size:13px;color:var(--mute)}
       </div>
     </div>
   </div>
-  <p class="note" style="margin:18px 0 0;color:var(--ink)" data-i18n="method"><b>ที่มาของการคำนวณ:</b> ค่าแดดและอุณหภูมิเฉลี่ยรายเดือนจาก NASA POWER แปลงเป็นแดดที่ตกบนแผงตามทิศและมุมเอียง แล้วหักความสูญเสียของระบบแบบเหมารวม · <b>เทียบกับ PVsyst</b> 7.2 (ข้อมูลอากาศ Meteonorm 8.0, หันทิศใต้, มุมเอียงที่ดีที่สุด) 6 เมือง: PVsyst ให้ค่าต่างจากหน้านี้ราว <b>−5% ถึง +10%</b> ขึ้นกับภาค ใกล้เคียงกันในภาคอีสาน PVsyst สูงกว่าในภาคเหนือและภาคใต้ และต่ำกว่าที่กรุงเทพฯ · ผลในหน้านี้เป็นการประเมินเบื้องต้น <b>ถ้าต้องการผลจาก PVsyst สำหรับบ้านของคุณ ติดต่อผู้จัดทำเว็บทาง LINE ID: <a href="https://line.me/ti/p/~nipon.muenpol" target="_blank" rel="noopener" style="color:var(--blue)">nipon.muenpol</a></b></p>
 </div></section>
 
 <section class="band alt"><div class="wrap cols">
@@ -155,7 +154,7 @@ footer{font-size:13px;color:var(--mute)}
       <li data-i18n="lim2"><b>ไม่คิดการตัดยอด (clipping) ของ inverter</b> ถ้า inverter เล็กกว่ากำลังแผงรวม ไฟจริงจะต่ำกว่านี้เล็กน้อย</li>
       <li data-i18n="lim3"><b>ไม่รวมเงาบัง</b> จากต้นไม้ อาคาร หรือหลังคาเอง เจ้าของบ้านต้องพิจารณาเอง</li>
       <li data-i18n="lim4">เป็นค่าเฉลี่ยระยะยาว ปีจริงอาจต่างได้ราว ±5%</li>
-      <li data-i18n="lim5">รุ่นทดลอง ผลเทียบกับ PVsyst ดูได้ใต้ส่วนคำนวณด้านบน</li>
+      <li data-i18n="lim5">รุ่นทดลอง ยังไม่ได้ตรวจเทียบกับ PVsyst</li>
     </ul>
   </div>
   <div>
@@ -250,12 +249,12 @@ how4:'<b>System losses</b> follow the table on the right, so the result is AC en
 limH:'Limitations',lim1:'<b>On-grid</b> systems only, no battery.',
 lim2:'<b>Inverter clipping is not modelled.</b> If the inverter is smaller than the total panel power, real output will be slightly lower.',
 lim3:'<b>Shading is not included</b> (trees, buildings or the roof itself). Owners need to judge this themselves.',
-lim4:'Long-term averages: an actual year can differ by about ±5%.',lim5:'Trial version. The PVsyst comparison is under the calculator above.',
+lim4:'Long-term averages: an actual year can differ by about ±5%.',lim5:'Trial version, not yet checked against PVsyst.',
 gsaH:'Compared with Global Solar Atlas',
 gsaNote:'Global Solar Atlas (Solargis) PVOUT at each city’s optimum tilt, facing south, versus this page at the same tilt (read on 4 Dec 2026).',
 xCity:'City',xTilt:'Tilt',xThis:'This page',xDiff:'Diff.',
 gsaNote2:'This page reads slightly lower in most cities because it assumes roof-mounted (hotter) modules and 3% soiling.',
-lossH:'Loss assumptions',method:'<b>How it is calculated:</b> monthly sun and temperature averages from NASA POWER, converted to sunlight on the panel for its direction and tilt, less lumped system losses. · <b>Compared with PVsyst</b> 7.2 (Meteonorm 8.0 weather, south-facing, optimum tilt) at 6 cities: PVsyst differs from this page by about <b>−5% to +10%</b> depending on region. Close in the Northeast, PVsyst higher in the North and South, lower in Bangkok. · Results here are a preliminary estimate. <b>For a PVsyst result for your house, contact the site creator on LINE ID: <a href="https://line.me/ti/p/~nipon.muenpol" target="_blank" rel="noopener" style="color:var(--blue)">nipon.muenpol</a></b>',contact:'Contact the author:',
+lossH:'Loss assumptions',contact:'Contact the author:',
 credits:'Trial version · Sun data: NASA POWER (power.larc.nasa.gov) · Province borders: thai-provinces package (MIT, simplified) · Comparison: Global Solar Atlas 2.0 (World Bank / Solargis) · Results are estimates, not a guarantee of output.'};
 let LANG='th';try{const s=localStorage.getItem('solarYieldLang');if(s==='th'||s==='en')LANG=s}catch(e){}
 const t=k=>T[LANG][k], pname=i=>LANG==='en'?PEN[i]:PROV[i][0];
