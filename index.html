@@ -119,7 +119,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 input[type=datetime-local]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:9px;padding:7px 9px;min-height:44px;max-width:100%}
 .rt td{padding:5px 4px}
 .rt input[type=number]{width:8.5em;text-align:right}
-.rt tr.smp td:first-child::after{content:"ตัวอย่าง";margin-left:6px;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+.rt tr.smp td:first-child::after{content:"sample";margin-left:6px;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 4px}
 .rt tr.bad td{background:color-mix(in srgb,#c0262d 10%,transparent)}
 .rt .x{min-height:34px;padding:2px 10px}
 .fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -141,6 +141,8 @@ input[type=datetime-local]{font:inherit;font-size:16px;color:var(--ink);backgrou
 .cfl{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
 .cfl li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--sun) 25%,transparent);margin:0}
 .cfl li b{white-space:nowrap;font-variant-numeric:tabular-nums}.cfl li.ok{color:var(--mute)}.cfl em{font-style:normal;color:var(--sun);font-weight:600}
+
+html[lang=th] #load .en,html[lang=en] #load .th{display:none}
 
 html[lang=th] .p3 .en,html[lang=en] .p3 .th{display:none}
 .p3 .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:14px}
@@ -214,31 +216,31 @@ html[lang=th] .p3 .en,html[lang=en] .p3 .th{display:none}
 </div></section>
 
 <section class="band alt" id="load"><div class="wrap">
-  <h2 style="margin-top:14px">บ้านคุณใช้ไฟจากแผงเองได้เท่าไหร่</h2>
-  <p class="lead" style="margin-top:0">ใส่หน่วยไฟย้อนหลัง 12 เดือน แล้วถ่ายรูปหน้าปัดมิเตอร์ 7 วันตามเวลาที่แนะนำ หน้านี้จะหารูปแบบการใช้ไฟในแต่ละวัน แล้วเทียบกับไฟที่หลังคาผลิตทุก 15 นาที</p>
+  <h2 style="margin-top:14px"><span class="th">บ้านคุณใช้ไฟจากแผงเองได้เท่าไหร่</span><span class="en">How much of the solar power will your home use itself?</span></h2>
+  <p class="lead" style="margin-top:0"><span class="th">ใส่หน่วยไฟย้อนหลัง 12 เดือน แล้วถ่ายรูปหน้าปัดมิเตอร์ 7 วันตามเวลาที่แนะนำ หน้านี้จะหารูปแบบการใช้ไฟในแต่ละวัน แล้วเทียบกับไฟที่หลังคาผลิตทุก 15 นาที</span><span class="en">Enter the last 12 months of electricity use, then photograph the meter for 7 days at the suggested times. The page works out how your home uses power through the day and compares it with the roof's output every 15 minutes.</span></p>
   <div class="lgrid">
     <div>
       <div class="panel">
-        <div class="step"><span class="sn">1</span><label style="margin:0">หน่วยไฟย้อนหลัง 12 เดือนล่าสุด (kWh)</label></div>
-        <p class="note" style="margin:4px 0 10px">ดูได้จากบิล หรือประวัติในแอป MEA Smart Life / PEA Smart Plus (ย้อนหลังได้ถึง 36 เดือน)</p>
+        <div class="step"><span class="sn">1</span><label style="margin:0"><span class="th">หน่วยไฟย้อนหลัง 12 เดือนล่าสุด (kWh)</span><span class="en">Electricity use, last 12 months (kWh)</span></label></div>
+        <p class="note" style="margin:4px 0 10px"><span class="th">ดูได้จากบิล หรือประวัติในแอป MEA Smart Life / PEA Smart Plus (ย้อนหลังได้ถึง 36 เดือน)</span><span class="en">From your bills, or the history in the MEA Smart Life / PEA Smart Plus app (up to 36 months back)</span></p>
         <div class="bills" id="bills"></div>
         <p class="note" id="billNote" style="margin:8px 0 0"></p>
       </div>
       <div class="panel" style="margin-top:16px">
-        <div class="step"><span class="sn">2</span><label style="margin:0">เวลาที่แนะนำให้ถ่ายรูปมิเตอร์ · <span id="ptMonth"></span></label></div>
-        <p class="note" style="margin:4px 0 6px">คำนวณจากตำแหน่งบ้านและทิศหลังคาด้านบน ถ่ายให้ครบ 7 วัน มีเสาร์–อาทิตย์อย่างน้อย 1 วัน ถ้าวันไหนขาดเวลาไหน ถ่ายเวลาเดียวกันของวันถัดไปมาเติมได้ ถ่ายเวลาอื่นเพิ่มได้ไม่จำกัด</p>
+        <div class="step"><span class="sn">2</span><label style="margin:0"><span class="th">เวลาที่แนะนำให้ถ่ายรูปมิเตอร์</span><span class="en">Suggested times to photograph the meter</span> · <span id="ptMonth"></span></label></div>
+        <p class="note" style="margin:4px 0 6px"><span class="th">คำนวณจากตำแหน่งบ้านและทิศหลังคาด้านบน ถ่ายให้ครบ 7 วัน มีเสาร์–อาทิตย์อย่างน้อย 1 วัน ถ้าวันไหนขาดเวลาไหน ถ่ายเวลาเดียวกันของวันถัดไปมาเติมได้ ถ่ายเวลาอื่นเพิ่มได้ไม่จำกัด</span><span class="en">Worked out from your location and roof directions above. Take photos for 7 days, including at least one Saturday or Sunday. If you miss a time, take it at the same time the next day. Extra photos at other times are welcome.</span></p>
         <ol class="times" id="ptimes"></ol>
       </div>
       <div class="panel" style="margin-top:16px">
-        <div class="step"><span class="sn">3</span><label style="margin:0" for="photos">รูปหน้าปัดมิเตอร์</label></div>
-        <p class="priv">รูปถูกอ่านในเบราว์เซอร์ของคุณเท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์ และไม่บันทึกรูปไว้ (รูปมีเลขผู้ใช้ไฟ)</p>
-        <input id="photos" type="file" accept="image/*" multiple class="vh"><label class="pick" for="photos">ถ่ายรูป / เลือกรูปมิเตอร์</label>
-        <p class="note" id="ocrNote" style="margin:6px 0 0">หน้านี้อ่านเวลาถ่ายจากไฟล์รูป แล้วสแกนตัวเลขให้ คุณตรวจตัวเลขและกดยืนยันทุกรูป</p>
+        <div class="step"><span class="sn">3</span><label style="margin:0" for="photos"><span class="th">รูปหน้าปัดมิเตอร์</span><span class="en">Meter photos</span></label></div>
+        <p class="priv"><span class="th">รูปถูกอ่านในเบราว์เซอร์ของคุณเท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์ และไม่บันทึกรูปไว้ (รูปมีเลขผู้ใช้ไฟ)</span><span class="en">Photos are read in your browser only. They are never uploaded or stored (they show your account number).</span></p>
+        <input id="photos" type="file" accept="image/*" multiple class="vh"><label class="pick" for="photos"><span class="th">ถ่ายรูป / เลือกรูปมิเตอร์</span><span class="en">Take / choose meter photos</span></label>
+        <p class="note" id="ocrNote" style="margin:6px 0 0"></p>
         <div id="pics"></div>
-        <div class="step" style="margin-top:18px"><span class="sn">4</span><label style="margin:0">กรอกค่ามิเตอร์เอง หรือจากไฟล์ที่ดาวน์โหลด</label></div>
-        <p class="note" style="margin:4px 0 8px">ค่าพลังงานสะสมบนหน้าปัด (kWh) พร้อมวันที่และเวลา ยิ่งมีมาก ผลยิ่งแม่น · ลบแถวได้โดยลบตัวเลขในช่องให้ว่าง</p>
-        <div class="scroll"><table class="rt"><thead><tr><th>วันที่และเวลา</th><th class="n">ค่ามิเตอร์ (kWh)</th><th class="n">ใช้ไป (kWh)</th></tr></thead><tbody id="reads"></tbody></table></div>
-        <div class="row" style="margin-top:10px"><button type="button" id="addRow">+ เพิ่มแถว</button><button type="button" id="clearSample">ล้างข้อมูลตัวอย่าง</button></div>
+        <div class="step" style="margin-top:18px"><span class="sn">4</span><label style="margin:0"><span class="th">กรอกค่ามิเตอร์เอง หรือจากไฟล์ที่ดาวน์โหลด</span><span class="en">Type meter readings, or copy them from a downloaded file</span></label></div>
+        <p class="note" style="margin:4px 0 8px"><span class="th">ค่าพลังงานสะสมบนหน้าปัด (kWh) พร้อมวันที่และเวลา ยิ่งมีมาก ผลยิ่งแม่น · ลบแถวได้โดยลบตัวเลขในช่องให้ว่าง</span><span class="en">The total kWh shown on the meter, with date and time. The more readings, the better the result · To remove a row, clear its number</span></p>
+        <div class="scroll"><table class="rt"><thead><tr><th><span class="th">วันที่และเวลา</span><span class="en">Date and time</span></th><th class="n"><span class="th">ค่ามิเตอร์ (kWh)</span><span class="en">Meter (kWh)</span></th><th class="n"><span class="th">ใช้ไป (kWh)</span><span class="en">Used (kWh)</span></th></tr></thead><tbody id="reads"></tbody></table></div>
+        <div class="row" style="margin-top:10px"><button type="button" id="addRow"><span class="th">+ เพิ่มแถว</span><span class="en">+ Add row</span></button><button type="button" id="clearSample"><span class="th">ล้างข้อมูลทั้งหมด</span><span class="en">Clear all</span></button></div>
         <p class="err" id="rErr"></p>
       </div>
     </div>
@@ -246,28 +248,28 @@ html[lang=th] .p3 .en,html[lang=en] .p3 .th{display:none}
       <div class="result" aria-live="polite" style="margin-top:0">
         <div id="conf"></div>
         <div><span class="big" id="scBig">–</span></div>
-        <div class="unit" style="margin-top:2px">ของไฟที่แผงผลิต บ้านคุณใช้เองได้</div>
+        <div class="unit" style="margin-top:2px"><span class="th">ของไฟที่แผงผลิต บ้านคุณใช้เองได้</span><span class="en">of the solar output is used by your home</span></div>
         <div class="kpis">
-          <div class="kpi"><b id="kSS">–</b><span>ไฟบ้านที่มาจากโซลาร์</span></div>
-          <div class="kpi"><b id="kEx">–</b><span>ไฟเหลือส่งออก kWh/ปี</span></div>
-          <div class="kpi"><b id="kUse">–</b><span>ใช้ไฟเอง kWh/ปี</span></div>
-          <div class="kpi"><b id="kLoad">–</b><span>บ้านใช้ไฟ kWh/ปี</span></div>
+          <div class="kpi"><b id="kSS">–</b><span><span class="th">ไฟบ้านที่มาจากโซลาร์</span><span class="en">of home use from solar</span></span></div>
+          <div class="kpi"><b id="kEx">–</b><span><span class="th">ไฟเหลือส่งออก kWh/ปี</span><span class="en">exported kWh/yr</span></span></div>
+          <div class="kpi"><b id="kUse">–</b><span><span class="th">ใช้ไฟเอง kWh/ปี</span><span class="en">used at home kWh/yr</span></span></div>
+          <div class="kpi"><b id="kLoad">–</b><span><span class="th">บ้านใช้ไฟ kWh/ปี</span><span class="en">home use kWh/yr</span></span></div>
         </div>
-        <div class="cfh">คะแนนมาจากอะไร และเพิ่มได้อย่างไร</div><ul class="cfl" id="cfl"></ul>
+        <div class="cfh"><span class="th">คะแนนมาจากอะไร และเพิ่มได้อย่างไร</span><span class="en">What the score is made of, and how to raise it</span></div><ul class="cfl" id="cfl"></ul>
       </div>
       <div class="panel" style="margin-top:16px">
-        <div class="mhead"><label style="margin:0">วันธรรมดาเดือน<span id="dayM"></span>: ไฟบ้าน vs ไฟแผง</label><small>kW</small></div>
-        <div class="fig dayfig"><svg id="dayc" role="img" aria-label="กราฟการใช้ไฟของบ้านเทียบกับไฟที่แผงผลิตตลอดวัน"></svg></div>
-        <div class="lgd"><span><i style="background:var(--sun)"></i>ไฟแผงที่ใช้เอง</span><span><i style="background:var(--sunbg);border:1px solid var(--sun)"></i>ไฟแผงเหลือส่งออก</span><span><i style="background:var(--blue)"></i>ไฟบ้าน (ช่วงที่วัด)</span></div>
+        <div class="mhead"><label style="margin:0"><span class="th">วันธรรมดาเดือน</span><span class="en">Weekday in </span><span id="dayM"></span><span class="th">: ไฟบ้าน vs ไฟแผง</span><span class="en">: home use vs solar</span></label><small>kW</small></div>
+        <div class="fig dayfig"><svg id="dayc" role="img" aria-label="home use vs solar output through the day"></svg></div>
+        <div class="lgd"><span><i style="background:var(--sun)"></i><span class="th">ไฟแผงที่ใช้เอง</span><span class="en">solar used at home</span></span><span><i style="background:var(--sunbg);border:1px solid var(--sun)"></i><span class="th">ไฟแผงเหลือส่งออก</span><span class="en">solar exported</span></span><span><i style="background:var(--blue)"></i><span class="th">ไฟบ้าน (ช่วงที่วัด)</span><span class="en">home use (measured)</span></span></div>
       </div>
       <div class="panel" style="margin-top:16px">
-        <label>ช่วงผลลัพธ์มาจากอะไร</label>
+        <label><span class="th">ช่วงผลลัพธ์มาจากอะไร</span><span class="en">Why the result is a range</span></label>
         <ul class="note">
-          <li>หน้าปัดอ่านได้ทีละ 1 kWh จึงคิดค่าคลาด ±0.5 kWh ต่อรูป</li>
-          <li>เดือนที่ใช้ไฟมากกว่าเดือนที่ถ่ายรูป: ค่าต่ำ = ไฟส่วนที่เพิ่มอยู่กลางคืนทั้งหมด · ค่าสูง = เพิ่มตามรูปแบบที่วัดได้ ถ่ายซ้ำช่วงหน้าร้อนจะทำให้ช่วงแคบลง</li>
-          <li>คิดจากวันแดดเฉลี่ยของแต่ละเดือน ไม่มีวันเมฆมาก จึงอาจสูงกว่าจริงเล็กน้อย</li>
+          <li><span class="th">หน้าปัดอ่านได้ทีละ 1 kWh จึงคิดค่าคลาด ±0.5 kWh ต่อรูป</span><span class="en">The meter shows whole kWh, so each photo can be ±0.5 kWh off</span></li>
+          <li><span class="th">เดือนที่ใช้ไฟมากกว่าเดือนที่ถ่ายรูป: ค่าต่ำ = ไฟส่วนที่เพิ่มอยู่กลางคืนทั้งหมด · ค่าสูง = เพิ่มตามรูปแบบที่วัดได้ ถ่ายซ้ำช่วงหน้าร้อนจะทำให้ช่วงแคบลง</span><span class="en">For months with more use than the photo month: low = all the extra use is at night · high = it follows the measured pattern. A second week of photos in the hot season narrows the range</span></li>
+          <li><span class="th">คิดจากวันแดดเฉลี่ยของแต่ละเดือน ไม่มีวันเมฆมาก จึงอาจสูงกว่าจริงเล็กน้อย</span><span class="en">Based on an average sunny day for each month, with no very cloudy days, so it may be slightly high</span></li>
         </ul>
-        <div class="scroll" style="margin-top:8px"><table id="mt"><thead><tr><th>เดือน</th><th class="n">ใช้ไฟ</th><th class="n">ไฟแผง</th><th class="n">ใช้เอง</th></tr></thead><tbody></tbody></table></div>
+        <div class="scroll" style="margin-top:8px"><table id="mt"><thead><tr><th><span class="th">เดือน</span><span class="en">Month</span></th><th class="n"><span class="th">ใช้ไฟ</span><span class="en">Use</span></th><th class="n"><span class="th">ไฟแผง</span><span class="en">Solar</span></th><th class="n"><span class="th">ใช้เอง</span><span class="en">Self-use</span></th></tr></thead><tbody></tbody></table></div>
       </div>
     </div>
   </div>
@@ -665,10 +667,12 @@ function applyLang(){
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-lang]');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem('solarYieldLang',LANG)}catch(_){}applyLang()});
 // ---- preview: household load vs PV (Load_Method_Draft v0.2) ----
 const LM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const LME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],LMFE=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LEN=()=>document.documentElement.lang==='en',LT=(th,en)=>LEN()?en:th,LMo=m=>LEN()?LME[m]:LM[m],LMFo=m=>LEN()?LMFE[m]:LMF[m];
 const LMF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 const NDM=[31,28,31,30,31,30,31,31,30,31,30,31], NRP=[17,47,75,105,135,162,198,228,258,288,318,344], RD=Math.PI/180;
 const SMP_BILL=[520,560,720,860,840,700,650,640,620,610,560,500]; // sample values, marked on page
-const ld={bills:SMP_BILL.slice(),reads:[],sample:true,pics:[]};
+const ld={bills:new Array(12).fill(null),reads:[],sample:false,pics:[]}; // opens empty; sample data only via window.__sample
 try{const b=JSON.parse(localStorage.getItem('solarLoadBills')||'null');if(Array.isArray(b)&&b.length===12){ld.bills=b;ld.sample=false}
  const r=JSON.parse(localStorage.getItem('solarLoadReads')||'null');if(Array.isArray(r)){ld.reads=r.filter(x=>x&&typeof x.t==='string'&&isFinite(x.v));ld.sample=false}}catch(e){}
 const pad=n=>String(n).padStart(2,'0');
@@ -678,7 +682,6 @@ function sampleReads(){ // 7 days, 1–7 Dec 2026, 4 readings a day: believable 
   const out=[];let v=15230.0;const day=[[6.75,0],[12.25,3.1],[15,2.6],[17.5,2.4]],night=10.9,wk=[1.0,1.05,0.95,1.0,1.1,1.35,1.3];
   for(let d=0;d<7;d++){const f=wk[d];day.forEach(([h,e],i)=>{v+=i===0?(d===0?0:night*f):e*f;const dt=new Date(2026,11,1+d,Math.floor(h),Math.round(h%1*60));out.push({t:dtStr(dt),v:Math.round(v),s:1})})}
   return out}
-if(!ld.reads.length)ld.reads=sampleReads();
 const save=()=>{try{localStorage.setItem('solarLoadBills',JSON.stringify(ld.bills));localStorage.setItem('solarLoadReads',JSON.stringify(ld.reads.filter(r=>isFinite(r.v)&&r.ok!==false).map(({t,v})=>({t,v}))))}catch(e){}};
 // clock-time PV profile, 96 slots, kW per kWp (same model as engine month())
 function pvProf(c,m,tilt,az,lon){const Lo=PV.LOSS,n=NRP[m],phi=c.la*RD,b=tilt*RD,g=az*RD,out=new Array(96).fill(0);
@@ -721,12 +724,12 @@ async function prep(file){const url=URL.createObjectURL(file),img=new Image();im
  let tot=0;for(let i=0;i<256;i++)tot+=i*h[i];let sB=0,wB=0,mx=0,th=128;for(let i=0;i<256;i++){wB+=h[i];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=i*h[i];const v=wB*wF*(sB/wB-(tot-sB)/wF)**2;if(v>mx){mx=v;th=i}}
  for(let i=0;i<n;i++){const v=g[i]>th?255:0;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v}x.putImageData(d,0,0);return c}
 async function ocr(file){const w=await ocrLoad();await w.setParameters({tessedit_pageseg_mode:'11'});const r=await w.recognize(await prep(file));const runs=(r.data.text||'').match(/\d{4,6}/g)||[];return runs.sort((a,b)=>b.length-a.length)[0]||null}
-function billMonths(){const n=new Date(),out=[];for(let i=12;i>=1;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push({m:d.getMonth(),y:(d.getFullYear()+543)%100})}return out} // last 12 complete months, oldest first
-function renderBills(){const bm=baseMonth();$('bills').innerHTML=billMonths().map(({m,y})=>{const v=ld.bills[m];return`<div><label for="bl${m}">${LM[m]} ${pad(y)}</label><input id="bl${m}" data-m="${m}" type="number" inputmode="numeric" min="0" step="1" value="${v===null||v===''||v===undefined?'':v}"></div>`}).join('');
- const bl=billMonths().find(x=>x.m===bm);$('billNote').textContent=(ld.sample?'ค่าตัวอย่าง: บ้านใช้ไฟ ~7,800 kWh/ปี · ':'')+'12 เดือนล่าสุดที่มีบิลแล้ว · ใช้เดือนเดียวกับที่ถ่ายรูปมิเตอร์ ('+LM[bm]+(bl?' '+pad(bl.y):'')+') เป็นฐาน แล้วปรับเดือนอื่นตามสัดส่วนหน่วยไฟ'}
+function billMonths(){const n=new Date(),out=[];for(let i=12;i>=1;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push({m:d.getMonth(),y:(d.getFullYear()+(LEN()?0:543))%100})}return out} // last 12 complete months, oldest first
+function renderBills(){const bm=baseMonth();$('bills').innerHTML=billMonths().map(({m,y})=>{const v=ld.bills[m];return`<div><label for="bl${m}">${LMo(m)} ${pad(y)}</label><input id="bl${m}" data-m="${m}" type="number" inputmode="numeric" min="0" step="1" value="${v===null||v===''||v===undefined?'':v}"></div>`}).join('');
+ const bl=billMonths().find(x=>x.m===bm);const bmL=LMo(bm)+(bl?' '+pad(bl.y):'');$('billNote').textContent=LT('12 เดือนล่าสุดที่มีบิลแล้ว · ใช้เดือนเดียวกับที่ถ่ายรูปมิเตอร์ ('+bmL+') เป็นฐาน แล้วปรับเดือนอื่นตามสัดส่วนหน่วยไฟ','The last 12 billed months · the month of your meter photos ('+bmL+') is the base, and other months are scaled by their kWh')}
 function renderReads(){const rs=sortedReads();$('reads').innerHTML=rs.map((r,i)=>{const prev=rs[i-1],d=prev?r.v-prev.v:null,bad=d!==null&&d<0;
- return`<tr data-i="${ld.reads.indexOf(r)}" class="${r.s?'smp':''} ${bad?'bad':''}"><td><input type="datetime-local" data-k="t" value="${r.t}" aria-label="วันที่และเวลา"></td><td class="n"><input type="number" data-k="v" inputmode="decimal" step="0.1" value="${r.v}" aria-label="ค่ามิเตอร์ kWh"></td><td class="n">${d===null?'–':fmt(d,1)}</td></tr>`}).join('');
- $('rErr').textContent=rs.some((r,i)=>i&&r.v<rs[i-1].v)?'มีค่ามิเตอร์ที่ลดลงจากรูปก่อนหน้า (แถวสีแดง) ตรวจตัวเลขหรือวันเวลาอีกครั้ง':''}
+ return`<tr data-i="${ld.reads.indexOf(r)}" class="${r.s?'smp':''} ${bad?'bad':''}"><td><input type="datetime-local" data-k="t" value="${r.t}" aria-label="${LT('วันที่และเวลา','date and time')}"></td><td class="n"><input type="number" data-k="v" inputmode="decimal" step="0.1" value="${r.v}" aria-label="${LT('ค่ามิเตอร์ kWh','meter kWh')}"></td><td class="n">${d===null?'–':fmt(d,1)}</td></tr>`}).join('');
+ $('rErr').textContent=rs.some((r,i)=>i&&r.v<rs[i-1].v)?LT('มีค่ามิเตอร์ที่ลดลงจากรูปก่อนหน้า (แถวสีแดง) ตรวจตัวเลขหรือวันเวลาอีกครั้ง','A reading is lower than the one before it (red row). Check the number or the date and time'):''}
 const sortedReads=()=>ld.reads.filter(r=>r.t&&isFinite(r.v)&&r.ok!==false).slice().sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
 function baseMonth(){const rs=sortedReads();if(!rs.length)return new Date().getMonth();return +rs[Math.floor(rs.length/2)].t.slice(5,7)-1}
 // load model: readings -> typical day (96 slots) for weekday / weekend, with day/night shift for resolution bounds
@@ -746,21 +749,21 @@ function confidence(rs,pt,bm){const byDay={};rs.forEach(r=>{const d=r.t.slice(0,
  const slots=pt?[pt.pre,pt.noon,15,pt.post]:[7,12.25,15,17.5],cov=ds.length?sum(ds.map(d=>slots.filter(s=>byDay[d].some(h=>Math.abs(h-s)<=.75)).length))/ds.length:0;
  const nb=ld.bills.filter(x=>+x>0).length,bv=ld.bills.map(x=>+x||0),hot=[2,3,4].includes(bm)||(bv[bm]>0&&bv[bm]>=.9*Math.max(...bv));
  const it=[
-  {max:30,pts:Math.round(30*Math.min(ds.length,7)/7),txt:`ถ่ายรูป ${ds.length} จาก 7 วัน`,tip:'ถ่ายให้ครบ 7 วัน'},
-  {max:10,pts:we?10:0,txt:we?`มีเสาร์–อาทิตย์ ${we} วัน`:'ยังไม่มีเสาร์–อาทิตย์',tip:'ถ่ายวันเสาร์หรืออาทิตย์อย่างน้อย 1 วัน'},
-  {max:25,pts:Math.round(25*cov/4),txt:`ถ่ายตรงเวลาที่แนะนำ เฉลี่ย ${fmt(cov,1)} จาก 4 เวลาต่อวัน`,tip:'ถ่ายให้ครบ 4 เวลาที่แนะนำทุกวัน'},
-  {max:20,pts:Math.round(20*nb/12),txt:`หน่วยไฟย้อนหลัง ${nb} จาก 12 เดือน`,tip:'กรอกหน่วยไฟให้ครบ 12 เดือน'},
-  {max:15,pts:hot?15:0,txt:hot?'วัดช่วงที่ใช้ไฟมาก (หน้าร้อน)':'ยังไม่ได้วัดช่วงหน้าร้อน',tip:'ถ่ายรูปซ้ำอีก 7 วันช่วง มี.ค.–พ.ค. ผลจะแคบลง'}];
+  {max:30,pts:Math.round(30*Math.min(ds.length,7)/7),txt:LT(`ถ่ายรูป ${ds.length} จาก 7 วัน`,`Photos on ${ds.length} of 7 days`),tip:LT('ถ่ายให้ครบ 7 วัน','take photos on all 7 days')},
+  {max:10,pts:we?10:0,txt:we?LT(`มีเสาร์–อาทิตย์ ${we} วัน`,`${we} weekend day(s)`):LT('ยังไม่มีเสาร์–อาทิตย์','No weekend day yet'),tip:LT('ถ่ายวันเสาร์หรืออาทิตย์อย่างน้อย 1 วัน','include at least one Saturday or Sunday')},
+  {max:25,pts:Math.round(25*cov/4),txt:LT(`ถ่ายตรงเวลาที่แนะนำ เฉลี่ย ${fmt(cov,1)} จาก 4 เวลาต่อวัน`,`On average ${fmt(cov,1)} of the 4 suggested times a day`),tip:LT('ถ่ายให้ครบ 4 เวลาที่แนะนำทุกวัน','cover all 4 suggested times every day')},
+  {max:20,pts:Math.round(20*nb/12),txt:LT(`หน่วยไฟย้อนหลัง ${nb} จาก 12 เดือน`,`${nb} of 12 months of use entered`),tip:LT('กรอกหน่วยไฟให้ครบ 12 เดือน','enter all 12 months')},
+  {max:15,pts:hot?15:0,txt:hot?LT('วัดช่วงที่ใช้ไฟมาก (หน้าร้อน)','Measured in the high-use (hot) season'):LT('ยังไม่ได้วัดช่วงหน้าร้อน','Not measured in the hot season yet'),tip:LT('ถ่ายรูปซ้ำอีก 7 วันช่วง มี.ค.–พ.ค. ผลจะแคบลง','another 7 days of photos in Mar–May narrows the range')}];
  const score=sum(it.map(x=>x.pts)),enough=ds.length>=7&&we>0;
- const lv=!enough?'ยังไม่พอ':score>=80?'สูง':score>=60?'กลาง–สูง':score>=40?'กลาง':'ต่ำ';
- return{score,lv,enough,it,note:enough?'':`มีข้อมูล ${ds.length} วัน${we?'':' ไม่มีเสาร์–อาทิตย์'} (ต้อง ≥7 วัน มีเสาร์–อาทิตย์) ผลด้านล่างยังเชื่อถือไม่ได้`}}
+ const lv=!enough?LT('ยังไม่พอ','not enough'):score>=80?LT('สูง','high'):score>=60?LT('กลาง–สูง','medium–high'):score>=40?LT('กลาง','medium'):LT('ต่ำ','low');
+ return{score,lv,enough,it,note:enough?'':LT(`มีข้อมูล ${ds.length} วัน${we?'':' ไม่มีเสาร์–อาทิตย์'} (ต้อง ≥7 วัน มีเสาร์–อาทิตย์) ผลด้านล่างยังเชื่อถือไม่ได้`,`${ds.length} day(s) of data${we?'':', no weekend'} (need ≥7 days incl. a weekend day); the result below is not reliable yet`)}}
 function renderConf(cf){const col=!cf.enough||cf.score<40?'#c0262d':cf.score<60?'#d98a00':cf.score<80?'var(--sun)':'#2f8f5b';
- $('conf').innerHTML=`<div class="ch"><b>ความเชื่อมั่น ${cf.score}<small>/100</small></b><span style="background:${col}">${cf.lv}</span></div><div class="cbar"><i style="width:${cf.score}%;background:${col}"></i></div>${cf.note?`<p class="cnote">${cf.note}</p>`:''}`;
+ $('conf').innerHTML=`<div class="ch"><b>${LT('ความเชื่อมั่น','Confidence')} ${cf.score}<small>/100</small></b><span style="background:${col}">${cf.lv}</span></div><div class="cbar"><i style="width:${cf.score}%;background:${col}"></i></div>${cf.note?`<p class="cnote">${cf.note}</p>`:''}`;
  $('cfl').innerHTML=cf.it.map(x=>`<li class="${x.pts>=x.max?'ok':''}"><span>${x.pts>=x.max?'✓':'○'} ${x.txt}${x.pts<x.max?` · <em>${x.tip}</em>`:''}</span><b>${x.pts}/${x.max}</b></li>`).join('')}
 function runLoad(){
  const c=st.pi>=0?PV.cellAt(PTS,st.lat,st.lon):null;if(!c)return;
- const bm=baseMonth(),pt=photoTimes(c,bm);$('ptMonth').textContent='เดือน'+LMF[bm];
- $('ptimes').innerHTML=pt?[[pt.pre,'ก่อนแผงเริ่มผลิตไฟ'],[pt.noon,'เที่ยงตามดวงอาทิตย์ แบ่งไฟช่วงเช้ากับบ่าย'],[15,'แนะนำ: แยกช่วงบ่ายที่เปิดแอร์มาก',1],[pt.post,'หลังแผงหยุดผลิตไฟ']].sort((a,b)=>a[0]-b[0]).map(([h,s,o])=>`<li class="${o?'opt':''}"><b>${hm(h)}</b><span>${s}</span></li>`).join(''):'<li><span>ใส่กำลังแผงอย่างน้อย 1 ด้านก่อน</span></li>';
+ const bm=baseMonth(),pt=photoTimes(c,bm);$('ptMonth').textContent=LT('เดือน'+LMF[bm],LMFE[bm]);$('dayM').textContent=LMFo(bm);
+ $('ptimes').innerHTML=pt?[[pt.pre,LT('ก่อนแผงเริ่มผลิตไฟ','before the panels start producing')],[pt.noon,LT('เที่ยงตามดวงอาทิตย์ แบ่งไฟช่วงเช้ากับบ่าย','solar noon: splits morning and afternoon')],[15,LT('แนะนำ: แยกช่วงบ่ายที่เปิดแอร์มาก','suggested: separates the afternoon air-con peak'),1],[pt.post,LT('หลังแผงหยุดผลิตไฟ','after the panels stop producing')]].sort((a,b)=>a[0]-b[0]).map(([h,s,o])=>`<li class="${o?'opt':''}"><b>${hm(h)}</b><span>${s}</span></li>`).join(''):'<li><span>'+LT('ใส่กำลังแผงอย่างน้อย 1 ด้านก่อน','enter panel power for at least one roof side first')+'</span></li>';
  renderBills();renderReads();
  const rs=sortedReads(),pvB=pvRoof(c,bm).tot,cf=confidence(rs,pt,bm);renderConf(cf);
  const ids=['scBig','kSS','kEx','kUse','kLoad'];
@@ -779,8 +782,8 @@ function runLoad(){
  $('scBig').textContent=rg(pct(lo.Y.use,lo.Y.pv),pct(hi.Y.use,hi.Y.pv),0,'%');
  $('kSS').textContent=rg(pct(lo.Y.use,lo.Y.load),pct(hi.Y.use,hi.Y.load),0,'%');
  $('kEx').textContent=rg(lo.Y.pv-lo.Y.use,hi.Y.pv-hi.Y.use);$('kUse').textContent=rg(lo.Y.use,hi.Y.use);$('kLoad').textContent=fmt(lo.Y.load);
- $('mt').tBodies[0].innerHTML=lo.M.map((x,m)=>`<tr${m===bm?' style="font-weight:600"':''}><td>${LM[m]}</td><td class="n">${fmt(x.load)}</td><td class="n">${fmt(x.pe)}</td><td class="n">${rg(x.use,hi.M[m].use)}</td></tr>`).join('');
- $('dayM').textContent=LMF[bm];drawDay(lo.Y.day);window.P2={lo,hi};window.runFin&&runFin()}
+ $('mt').tBodies[0].innerHTML=lo.M.map((x,m)=>`<tr${m===bm?' style="font-weight:600"':''}><td>${LMo(m)}</td><td class="n">${fmt(x.load)}</td><td class="n">${fmt(x.pe)}</td><td class="n">${rg(x.use,hi.M[m].use)}</td></tr>`).join('');
+ $('dayM').textContent=LMFo(bm);drawDay(lo.Y.day);window.P2={lo,hi};window.runFin&&runFin()}
 let dayData=null;const dsv=$('dayc');
 function drawDay(d){if(d!==undefined)dayData=d;const W=dsv.clientWidth,H=dsv.clientHeight;if(!W||!H)return;if(!dayData){dsv.innerHTML='';return}
  const {lw,pv}=dayData,mx=Math.max(.5,...lw,...pv)*1.1,l=30,r=8,tp=8,bt=22,x=i=>l+(W-l-r)*i/96,y=v=>tp+(H-tp-bt)*(1-v/mx);
@@ -795,17 +798,19 @@ $('reads').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)
  const val=e.target.value.trim();if(val===''){ld.reads.splice(+tr.dataset.i,1);save();runLoad();return} // empty cell = drop the reading
  if(e.target.dataset.k==='t')r.t=val;if(e.target.dataset.k==='v'){const v=parseFloat(val);if(isFinite(v))r.v=v}delete r.s;save();runLoad()});
 $('addRow').addEventListener('click',()=>{const rs=sortedReads(),last=rs[rs.length-1];ld.reads.push({t:dtStr(new Date()),v:last?last.v:0});save();runLoad();const ins=$('reads').querySelectorAll('input[type=datetime-local]');ins[ins.length-1]?.focus()});
-$('clearSample').addEventListener('click',()=>{ld.reads=ld.reads.filter(r=>!r.s);if(ld.sample){ld.bills=new Array(12).fill(null);ld.sample=false}save();runLoad()});
+$('clearSample').addEventListener('click',()=>{ld.reads=[];ld.bills=new Array(12).fill(null);ld.sample=false;$('pics').innerHTML='';save();runLoad()});
 $('photos').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';
  for(const f of fs){const buf=await f.arrayBuffer(),when=exifTime(buf)||new Date(f.lastModified),url=URL.createObjectURL(f),rec={t:dtStr(when),v:NaN,ok:false,pic:1};ld.reads.push(rec);
-  const div=document.createElement('div');div.className='pic';div.innerHTML=`<img alt="รูปมิเตอร์"><div class="pf"><small></small><input type="datetime-local" aria-label="เวลาถ่าย"><input type="number" inputmode="decimal" step="0.1" placeholder="kWh" aria-label="ตัวเลขบนหน้าปัด"><button type="button" class="ok" aria-pressed="false">ยืนยัน</button></div>`;
+  const div=document.createElement('div');div.className='pic';div.innerHTML=`<img alt="${LT('รูปมิเตอร์','meter photo')}"><div class="pf"><small></small><input type="datetime-local" aria-label="${LT('เวลาถ่าย','time taken')}"><input type="number" inputmode="decimal" step="0.1" placeholder="kWh" aria-label="${LT('ตัวเลขบนหน้าปัด','meter reading')}"><button type="button" class="ok" aria-pressed="false">${LT('ยืนยัน','Confirm')}</button></div>`;
   const [img,sm,dt,num,bt]=[div.querySelector('img'),div.querySelector('small'),div.querySelector('[type=datetime-local]'),div.querySelector('[type=number]'),div.querySelector('.ok')];
-  img.src=url;img.onload=()=>URL.revokeObjectURL(url);dt.value=rec.t;sm.textContent='กำลังสแกนตัวเลข… (ครั้งแรกโหลดตัวสแกนราว 6 MB)';$('pics').appendChild(div);
+  img.src=url;img.onload=()=>URL.revokeObjectURL(url);dt.value=rec.t;sm.textContent=LT('กำลังสแกนตัวเลข… (ครั้งแรกโหลดตัวสแกนราว 6 MB)','Reading the number… (first time loads about 6 MB)');$('pics').appendChild(div);
   const upd=()=>{rec.t=dt.value;rec.v=parseFloat(num.value);rec.ok=bt.getAttribute('aria-pressed')==='true'&&isFinite(rec.v);runLoad()};
   dt.addEventListener('change',()=>{bt.setAttribute('aria-pressed','false');upd()});num.addEventListener('input',()=>{bt.setAttribute('aria-pressed','false');upd()});
-  bt.addEventListener('click',()=>{if(!isFinite(parseFloat(num.value))){sm.textContent='ใส่ตัวเลขก่อนกดยืนยัน';return}bt.setAttribute('aria-pressed','true');sm.textContent='ยืนยันแล้ว';upd()});
-  ocr(f).then(v=>{if(v&&!num.value){num.value=v;sm.textContent='สแกนได้ '+v+' · ตรวจให้ตรงกับหน้าปัด แล้วกดยืนยัน'}else if(!v)sm.textContent='สแกนไม่เจอตัวเลข · พิมพ์ตัวเลขจากหน้าปัด แล้วกดยืนยัน';upd()})
-   .catch(()=>{sm.textContent='สแกนอัตโนมัติใช้ไม่ได้ในหน้านี้ · พิมพ์ตัวเลขจากหน้าปัด แล้วกดยืนยัน';$('ocrNote').textContent='โหลดตัวสแกนตัวเลขไม่สำเร็จ · พิมพ์ตัวเลขเองได้';upd()})}});
+  bt.addEventListener('click',()=>{if(!isFinite(parseFloat(num.value))){sm.textContent=LT('ใส่ตัวเลขก่อนกดยืนยัน','enter the number first');return}bt.setAttribute('aria-pressed','true');sm.textContent=LT('ยืนยันแล้ว','confirmed');upd()});
+  ocr(f).then(v=>{if(v&&!num.value){num.value=v;sm.textContent=LT('สแกนได้ '+v+' · ตรวจให้ตรงกับหน้าปัด แล้วกดยืนยัน','Read '+v+' · check it against the meter, then confirm')}else if(!v)sm.textContent=LT('สแกนไม่เจอตัวเลข · พิมพ์ตัวเลขจากหน้าปัด แล้วกดยืนยัน','No number found · type the meter number, then confirm');upd()})
+   .catch(()=>{sm.textContent=LT('สแกนอัตโนมัติใช้ไม่ได้ในหน้านี้ · พิมพ์ตัวเลขจากหน้าปัด แล้วกดยืนยัน','Automatic reading is not available here · type the meter number, then confirm');ocrFail=true;ocrNoteSet();upd()})}});
+let ocrFail=false;const ocrNoteSet=()=>{$('ocrNote').textContent=ocrFail?LT('โหลดตัวสแกนตัวเลขไม่สำเร็จ · พิมพ์ตัวเลขเองได้','Could not load the number reader · you can type the numbers'):LT('หน้านี้อ่านเวลาถ่ายจากไฟล์รูป แล้วสแกนตัวเลขให้ คุณตรวจตัวเลขและกดยืนยันทุกรูป','The page reads the time from each photo file and scans the number; check the number and confirm each photo')};ocrNoteSet();
+document.addEventListener('langchange',()=>{ocrNoteSet();runLoad()});
 const _calc=calc;calc=function(){_calc();runLoad()};
 
 // plain-language help under each part-3 field + glossary for results (TH/EN). Inserted before fin_script.js.
@@ -922,7 +927,7 @@ g('fin').addEventListener('change',e=>{if(e.target.closest('input,select'))runFi
 document.addEventListener('langchange',runFin);
 runFin();
 // build hook (used only by the report generator to run the sample house): window.__sample(lat,lon,faces,avgKwhMonth)
-window.__sample=(lat,lon,faces,avg)=>{st.lat=lat;st.lon=lon;st.faces=faces;renderFaces();const a=SMP_BILL.reduce((x,y)=>x+y)/12;ld.bills=SMP_BILL.map(x=>Math.round(x*avg/a));calc();return ld.bills};
+window.__sample=(lat,lon,faces,avg)=>{st.lat=lat;st.lon=lon;st.faces=faces;renderFaces();const a=SMP_BILL.reduce((x,y)=>x+y)/12;ld.bills=SMP_BILL.map(x=>Math.round(x*avg/a));ld.reads=sampleReads();calc();return ld.bills};
 }
 
 applyLang();
